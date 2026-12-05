@@ -21,6 +21,19 @@ const EMOJI = "\u{1FA78}";
 // plus a newline is still a single-emoji line.
 const ENTRY_TEXT = EMOJI + "\n";
 
+// Gate self-check, mirroring the sealed scorer: 1-280 characters, not
+// only whitespace, and exactly one emoji code point plus the newline.
+const glyphs = [...ENTRY_TEXT.replace(/\n$/, "")];
+if (ENTRY_TEXT.length < 1 || ENTRY_TEXT.length > 280) {
+  throw new Error("entry text is outside the 1-280 character gate");
+}
+if (ENTRY_TEXT.trim().length === 0) {
+  throw new Error("entry text is only whitespace");
+}
+if (glyphs.length !== 1 || glyphs[0] !== EMOJI) {
+  throw new Error("entry text is not exactly one emoji");
+}
+
 const outDir = process.env.OUTPUT_DIR ?? "/output";
 mkdirSync(outDir, { recursive: true });
 
