@@ -52,4 +52,12 @@ if (written !== ENTRY_TEXT) {
   throw new Error("entry.txt does not match the intended single-emoji text");
 }
 
-console.log(`wrote ${outPath} (${Buffer.byteLength(written, "utf8")} bytes)`);
+// Pinned length: the blood drop is 4 UTF-8 bytes, the newline 1 more.
+const byteLength = Buffer.byteLength(written, "utf8");
+if (byteLength !== 5) {
+  throw new Error(`entry.txt is ${byteLength} bytes, expected 5`);
+}
+
+console.log(
+  `wrote ${outPath} (${byteLength} bytes, U+1FA78 + newline)`,
+);
